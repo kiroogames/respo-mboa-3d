@@ -15,7 +15,7 @@ r.spendEnergy(70);r.setMood(90);assert.equal(money.getMoneyBalance(),0)
 let p=m.previewHomeMeal('rice');assert.equal(p.free,true);assert.equal(p.price,0);assert.equal(p.reason,'');assert.equal(p.energyGain,50)
 let q=m.prepareHomeMeal('rice');m.cancelHomeMeal(q.id);assert.equal(m.confirmHomeMeal(q.id,context).ok,false)
 for(const bad of [{...context,zone:'market'},{...context,travelling:true},{...context,allowed:false}]){q=m.prepareHomeMeal('rice');assert.equal(m.confirmHomeMeal(q.id,bad).ok,false)}
-q=m.prepareHomeMeal('rice');q.meal.money=999;q.to.totalMinutes=0;assert.equal(m.confirmHomeMeal(q.id,context).ok,true);assert.equal(money.getMoneyBalance(),0);assert.equal(r.getPlayerResources().energy,80);assert.equal(r.getPlayerResources().mood,96);assert.equal(c.getGameTime().time,'08:30');assert.equal(m.confirmHomeMeal(q.id,context).ok,false)
+q=m.prepareHomeMeal('rice');q.meal.money=999;q.to.totalMinutes=0;assert.equal(m.confirmHomeMeal(q.id,context).ok,true);assert.equal(money.getMoneyBalance(),0);assert.equal(r.getPlayerResources().energy,80);assert.equal(r.getPlayerResources().mood,100);assert.equal(c.getGameTime().time,'08:30');assert.equal(m.confirmHomeMeal(q.id,context).ok,false)
 // Après le repas gratuit : le plat redevient payant, et un second vrai repas dans la même période est refusé.
 p=m.previewHomeMeal('ndole');assert.equal(p.free,false);assert.equal(p.price,500);assert.equal(p.reason,'Argent insuffisant.')
 m=await import('../src/home-meals.ts?reload');assert.equal(m.getHomeMealService().consumed,true)

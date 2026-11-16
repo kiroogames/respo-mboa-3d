@@ -22,7 +22,7 @@
         "money": 900,
         "minutes": 90,
         "energy": 5,
-        "mood": 20,
+        "mood": 30,
         "energyGain": 0
       },
       {
@@ -31,7 +31,7 @@
         "money": 1200,
         "minutes": 90,
         "energy": 0,
-        "mood": 25,
+        "mood": 38,
         "energyGain": 45
       }
     ],
@@ -60,7 +60,7 @@
         "money": 350,
         "minutes": 45,
         "energy": 0,
-        "mood": 10,
+        "mood": 15,
         "energyGain": 0
       },
       {
@@ -69,7 +69,7 @@
         "money": 800,
         "minutes": 90,
         "energy": 0,
-        "mood": 20,
+        "mood": 30,
         "energyGain": 45
       },
       {
@@ -78,7 +78,7 @@
         "money": 1000,
         "minutes": 90,
         "energy": 15,
-        "mood": 25,
+        "mood": 38,
         "energyGain": 0
       }
     ],
@@ -102,7 +102,7 @@
         "money": 0,
         "minutes": 90,
         "energy": 20,
-        "mood": 20,
+        "mood": 30,
         "energyGain": 0
       }
     ],
@@ -133,7 +133,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 50,
-        "mood": 8
+        "mood": 12
       },
       {
         "id": "complete",
@@ -142,7 +142,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 75,
-        "mood": 12
+        "mood": 18
       },
       {
         "id": "rice-beans",
@@ -151,7 +151,7 @@
         "minutes": 30,
         "energy": 0,
         "energyGain": 45,
-        "mood": 4
+        "mood": 10
       },
       {
         "id": "grilled-chicken",
@@ -160,7 +160,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 60,
-        "mood": 10
+        "mood": 15
       },
       {
         "id": "mafe",
@@ -169,7 +169,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 55,
-        "mood": 9
+        "mood": 14
       },
       {
         "id": "eru",
@@ -178,7 +178,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 55,
-        "mood": 9,
+        "mood": 14,
         "days": [
           0,
           3
@@ -191,7 +191,7 @@
         "minutes": 30,
         "energy": 0,
         "energyGain": 45,
-        "mood": 6,
+        "mood": 10,
         "days": [
           1,
           4
@@ -204,7 +204,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 50,
-        "mood": 8,
+        "mood": 12,
         "days": [
           2
         ]
@@ -216,7 +216,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 70,
-        "mood": 12,
+        "mood": 18,
         "days": [
           5
         ]
@@ -228,7 +228,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 70,
-        "mood": 13,
+        "mood": 20,
         "days": [
           2,
           6
@@ -241,7 +241,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 75,
-        "mood": 12,
+        "mood": 18,
         "days": [
           5,
           6
@@ -274,7 +274,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 50,
-        "mood": 8
+        "mood": 12
       },
       {
         "id": "complete",
@@ -283,7 +283,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 75,
-        "mood": 12
+        "mood": 18
       }
     ]
   },
@@ -312,7 +312,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 50,
-        "mood": 8
+        "mood": 12
       },
       {
         "id": "complete",
@@ -321,7 +321,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 75,
-        "mood": 12
+        "mood": 18
       }
     ]
   },
@@ -350,7 +350,7 @@
         "minutes": 45,
         "energy": 0,
         "energyGain": 50,
-        "mood": 8
+        "mood": 12
       },
       {
         "id": "complete",
@@ -359,7 +359,7 @@
         "minutes": 60,
         "energy": 0,
         "energyGain": 75,
-        "mood": 12
+        "mood": 18
       }
     ]
   }

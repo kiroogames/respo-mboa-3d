@@ -24,7 +24,7 @@ q=o.prepareCityOuting('cinema','standard');r.spendEnergy(1);assert.equal(o.confi
 q=o.prepareCityOuting('cinema','standard');m.addMoney(1);assert.equal(o.confirmCityOuting(q.token,context('culture')).ok,false)
 q=o.prepareCityOuting('cinema','standard');c.advanceGameTime(5);assert.equal(o.confirmCityOuting(q.token,context('culture')).ok,false)
 q=o.prepareCityOuting('cinema','snack');q.option.money=0;q.activity.zone='home';assert.equal(o.confirmCityOuting(q.token,context('culture')).ok,true);assert.equal(o.confirmCityOuting(q.token,context('culture')).ok,false)
-assert.equal(m.getMoneyBalance(),8801);assert.equal(r.getPlayerResources().energy,100) /* encas : +45 énergie, plus de coût (13/11/2026) */;assert.equal(r.getMoodDetails().base,115);assert.equal(r.getPlayerResources().mood,125);assert.equal(c.getGameTime().time,'09:35');assert.equal(act('cinema','standard','culture').ok,false)
+assert.equal(m.getMoneyBalance(),8801);assert.equal(r.getPlayerResources().energy,100) /* encas : +45 énergie, plus de coût (13/11/2026) */;assert.equal(r.getMoodDetails().base,128);assert.equal(r.getPlayerResources().mood,138);assert.equal(c.getGameTime().time,'09:35');assert.equal(act('cinema','standard','culture').ok,false)
 o=await import('../src/city-outings.ts?reload');assert.equal(o.getOutingSchedule('cinema').consumed,true)
 at(1440+1051);assert.match(o.previewCityOuting('cinema','standard').reason,/fermeture/)
 // Une minute plus tard ne peut pas être annulée ; vérifier l’égalité sur la séance de 90 min du jour suivant.

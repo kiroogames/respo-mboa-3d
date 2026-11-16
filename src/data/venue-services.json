@@ -10,7 +10,7 @@
     "energyCost": 0,
     "minutes": 30,
     "energyGain": 15,
-    "moodGain": 3,
+    "moodGain": 10,
     "respoGain": 0
   },
   {
@@ -25,7 +25,7 @@
     "minutes": 480,
     "energyGain": 0,
     "fullEnergy": true,
-    "moodGain": 10,
+    "moodGain": 15,
     "respoGain": 0
   },
   {
@@ -40,7 +40,7 @@
     "energyCost": 0,
     "minutes": 60,
     "energyGain": 60,
-    "moodGain": 5,
+    "moodGain": 10,
     "respoGain": 0
   },
   {
@@ -55,7 +55,7 @@
     "energyCost": 0,
     "minutes": 45,
     "energyGain": 50,
-    "moodGain": 8,
+    "moodGain": 12,
     "respoGain": 0
   },
   {
@@ -71,7 +71,7 @@
     "minutes": 480,
     "energyGain": 0,
     "fullEnergy": true,
-    "moodGain": 15,
+    "moodGain": 23,
     "respoGain": 0
   },
   {
@@ -85,7 +85,7 @@
     "energyCost": 0,
     "minutes": 30,
     "energyGain": 45,
-    "moodGain": 4,
+    "moodGain": 10,
     "respoGain": 0
   },
   {
@@ -99,7 +99,7 @@
     "energyCost": 0,
     "minutes": 15,
     "energyGain": 45,
-    "moodGain": 2,
+    "moodGain": 10,
     "respoGain": 0
   },
   {
@@ -113,7 +113,7 @@
     "energyCost": 10,
     "minutes": 60,
     "energyGain": 0,
-    "moodGain": 2,
+    "moodGain": 10,
     "respoGain": 10
   },
   {
@@ -127,7 +127,7 @@
     "energyCost": 5,
     "minutes": 45,
     "energyGain": 0,
-    "moodGain": 15,
+    "moodGain": 23,
     "respoGain": 0
   },
   {
@@ -141,7 +141,7 @@
     "energyCost": 4,
     "minutes": 45,
     "energyGain": 0,
-    "moodGain": 10,
+    "moodGain": 15,
     "respoGain": 3
   },
   {
@@ -155,7 +155,7 @@
     "energyCost": 15,
     "minutes": 30,
     "energyGain": 0,
-    "moodGain": 10,
+    "moodGain": 15,
     "respoGain": 3
   },
   {
@@ -169,7 +169,7 @@
     "energyCost": 0,
     "minutes": 15,
     "energyGain": 5,
-    "moodGain": 1,
+    "moodGain": 10,
     "respoGain": 0
   },
   {
@@ -358,7 +358,7 @@
     "energyCost": 0,
     "minutes": 20,
     "energyGain": 45,
-    "moodGain": 4,
+    "moodGain": 10,
     "respoGain": 0,
     "meal": true,
     "opening": 360,
@@ -376,7 +376,7 @@
     "energyCost": 0,
     "minutes": 30,
     "energyGain": 50,
-    "moodGain": 5,
+    "moodGain": 10,
     "respoGain": 0,
     "meal": true,
     "opening": 660,
@@ -395,7 +395,7 @@
     "energyCost": 0,
     "minutes": 15,
     "energyGain": 45,
-    "moodGain": 6,
+    "moodGain": 10,
     "respoGain": 0,
     "opening": 1020,
     "closing": 60,
@@ -417,7 +417,7 @@
     "energyCost": 0,
     "minutes": 45,
     "energyGain": 65,
-    "moodGain": 10,
+    "moodGain": 15,
     "respoGain": 0,
     "meal": true,
     "opening": 1080,
@@ -436,7 +436,7 @@
     "energyCost": 0,
     "minutes": 30,
     "energyGain": 0,
-    "moodGain": 5,
+    "moodGain": 10,
     "respoGain": 0,
     "opening": 480,
     "closing": 1320,
@@ -458,7 +458,7 @@
     "energyCost": 0,
     "minutes": 45,
     "energyGain": 0,
-    "moodGain": 7,
+    "moodGain": 11,
     "respoGain": 0,
     "opening": 480,
     "closing": 1200,
@@ -480,7 +480,7 @@
     "energyCost": 0,
     "minutes": 120,
     "energyGain": 0,
-    "moodGain": 22,
+    "moodGain": 33,
     "respoGain": 0,
     "opening": 1140,
     "closing": 1380,
@@ -507,7 +507,7 @@
     "energyCost": 10,
     "minutes": 120,
     "energyGain": 0,
-    "moodGain": 30,
+    "moodGain": 45,
     "respoGain": 0,
     "opening": 1260,
     "closing": 120,
@@ -528,7 +528,7 @@
     "energyCost": 0,
     "minutes": 120,
     "energyGain": 0,
-    "moodGain": 10,
+    "moodGain": 15,
     "respoGain": 0,
     "opening": 840,
     "closing": 1080,
@@ -549,7 +549,7 @@
     "energyCost": 0,
     "minutes": 150,
     "energyGain": 0,
-    "moodGain": 2,
+    "moodGain": 10,
     "respoGain": 4,
     "opening": 720,
     "closing": 1200,

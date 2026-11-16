@@ -15,7 +15,7 @@ export function previewSleeping(duration: number) {
   const details=getEnergyDetails(to.totalMinutes,'sleep'),maxEnergyAfter=restedEligible?Math.min(Number.MAX_SAFE_INTEGER,details.total-details.restedBonus+restedRules.bonus):details.total
   const projection=restedEligible?{maxEnergyAfter,energyAfter:maxEnergyAfter,energyGain:Math.max(0,maxEnergyAfter-Math.min(before.energy,maxEnergyAfter)),energyLoss:Math.max(0,before.energy-maxEnergyAfter)}:projectEnergy(Math.min(Number.MAX_SAFE_INTEGER,Math.floor(maxEnergyAfter * Math.min(duration,480) / 480)+bedBonus),to.totalMinutes,from.totalMinutes,before.energy,0,'sleep'),energyGain=projection.energyGain
   const restedAfter=restedEligible?{start:to.totalMinutes,end:to.totalMinutes+restedRules.minutes,bonus:restedRules.bonus,name:loc('Bien reposé')}:getRestedEffect(to.totalMinutes)
-  const moodDelta=Math.min(10,Math.floor(10*duration/480)),mood=previewMoodChange(moodDelta),moodGain=mood.delta
+  const moodDelta=Math.min(15,Math.floor(15*duration/480)),mood=previewMoodChange(moodDelta),moodGain=mood.delta
   return {bed,bedBonus,restedEligible,restedAfter,fatigueBefore:getFatigueAt(),fatigueAfter:getFatigueAt(to.totalMinutes,'sleep'), duration, from, to, energyBefore:before.energy, maxEnergy:before.maxEnergy, energyGain, energyAfter:projection.energyAfter,maxEnergyAfter:projection.maxEnergyAfter,energyLoss:projection.energyLoss, moodBefore:before.mood, moodGain, moodAfter:mood.moodAfter,moodDelta,moodBaseBefore:mood.baseBefore,moodBonus:mood.bonus }
 }
 export type SleepingPreview = ReturnType<typeof previewSleeping>

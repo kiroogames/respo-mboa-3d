@@ -6,8 +6,9 @@ import type {TravelMode,TravelPoint} from './travel.ts'
 
 export type JourneyPhase='exit'|'board'|'travel'|'alight'|'enter'|'done'
 export function journeyTiming(mode:TravelMode,minutes:number,reducedMotion=false){
- const riding={walk:3.2,taxi:2.5,yonga:2.1,moto:1.8}[mode]
- const travel=riding+Math.min(1.4,Math.log1p(Math.max(0,minutes)/30)*.65)
+ // Un peu plus lent (≈ +25 %, 13/11/2026) : on suit mieux le Respo à pied, en taxi, en Yonga et à moto.
+ const riding={walk:4,taxi:3.1,yonga:2.6,moto:2.25}[mode]
+ const travel=riding+Math.min(1.75,Math.log1p(Math.max(0,minutes)/30)*.8)
  const factor=reducedMotion?.12:1
  const steps:{phase:JourneyPhase;seconds:number}[]=[
   {phase:'exit',seconds:.65},{phase:'board',seconds:mode==='walk'?0:.4},

@@ -15,6 +15,7 @@ import { getVenueServices, venueServiceReason } from './venue-services.ts'
 import { kitHas, kitUrl, kitCount } from './ui-kit.ts'
 import { getDowryState, onDowryChange } from './dowry.ts'
 import { getHomeMealService } from './home-meals.ts'
+import { cityOutings, getOutingSchedule } from './city-outings.ts'
 
 // Icône peinte du kit pour chaque objectif ; l'émoji reste le repli.
 const kitIcons: Record<string, string> = { broke: 'savings', dowry: 'savings', job: 'dossier', relax: 'mood', eat: 'meal', hungry: 'meal', meal: 'meal', go: 'transport', work: 'dossier', sleep: 'sleep', tired: 'sleep', bills: 'bills', energy: 'energy', mood: 'mood', tontine: 'tontine', ceremony: 'ceremony', save: 'savings', level: 'level' }
@@ -42,6 +43,34 @@ function firstSteps(zone: string): (Goal & { done: boolean })[] {
   ]
 }
 
+// Meilleure proposition ouverte maintenant, pour que chaque conseil soit cliquable (13 novembre 2026).
+const placeKeys = ['home', 'ministry', 'market', 'restaurant', 'supermarket', 'njoka', 'club', 'jcd', 'baos', 'education', 'palms', 'village', 'culture', 'stadium', 'airport', 'pilton', 'tekno', 'ahann', 'square', 'hill']
+type Offer = { zone: string; name: string; value: number; money: number; minutes: number }
+function openOffers() {
+  const balance = getMoneyBalance(), offers: (Offer & { energy: number; mood: number; gain: number })[] = []
+  for (const zone of placeKeys) for (const service of getVenueServices(zone)) {
+    if (!service.zones.includes(zone) || service.id === 'public-rest' || service.id === 'home-sleep' || venueServiceReason(service) || service.money > balance) continue
+    offers.push({ zone, name: service.name, value: 0, money: service.money, minutes: service.minutes, energy: service.energyGain, mood: service.moodGain, gain: service.moneyGain ?? 0 })
+  }
+  for (const outing of cityOutings) if (!getOutingSchedule(outing.id).reason) for (const option of outing.options) if (option.money <= balance)
+    offers.push({ zone: outing.zone, name: outing.name, value: 0, money: option.money, minutes: option.minutes, energy: option.energyGain - option.energy, mood: option.mood, gain: 0 })
+  return offers
+}
+// Énergie : le repas maison gratuit s'il est servi, sinon le plus d'énergie pour le moins d'argent.
+function bestEnergy(): Offer | undefined {
+  if (getHomeMealService().open) return { zone: 'home', name: loc('Manger à la maison'), value: 45, money: 0, minutes: 30 }
+  return openOffers().filter(o => o.energy >= 30).map(o => ({ ...o, value: o.energy / (o.money + 200) })).sort((a, b) => b.value - a.value)[0]
+}
+// Humeur : le plus grand gain d'humeur ouvert maintenant.
+function bestMood(): Offer | undefined {
+  return openOffers().filter(o => o.mood > 0).map(o => ({ ...o, value: o.mood })).sort((a, b) => b.value - a.value || a.money - b.money)[0]
+}
+// Argent : le travail ouvert le mieux payé (gain net).
+function bestJob(): Offer | undefined {
+  return openOffers().filter(o => o.gain > o.money).map(o => ({ ...o, value: o.gain - o.money })).sort((a, b) => b.value - a.value)[0]
+}
+const offerHint = (offer: Offer, extra: string) => loc('{0} › {1} · {2}', offer.zone === 'home' ? loc('Maison') : offer.name, offer.money ? loc('{0} Nkap', offer.money.toLocaleString(gameLocale)) : loc('Gratuit'), extra)
+
 // Priorités du moment, de la plus urgente à la moins urgente ; les trois premières sont affichées.
 function priorities(): Goal[] {
   const goals: Goal[] = [], time = getGameTime().totalMinutes, resources = getPlayerResources()
@@ -51,14 +80,14 @@ function priorities(): Goal[] {
   if (getMoneyBalance() < 150) goals.push({ id: 'broke', icon: '💸', title: loc('Plus d’argent'), hint: loc('Traite un dossier au ministère : +500 Nkap'), zone: 'ministry' })
   // Plus de rappel pour manger : le joueur mange quand il veut (13 novembre 2026).
   if (fatigue.penalty) goals.push({ id: 'tired', icon: '🛏️', title: loc('Tu es fatigué : va dormir'), hint: loc('Maison › Dormir'), zone: 'home' })
-  if (resources.energy * 10 < resources.maxEnergy * 3) goals.push({ id: 'energy', icon: '⚡', title: loc('Énergie basse'), hint: loc('Mange ou repose-toi avant de travailler') })
-  if (resources.mood < 60) goals.push({ id: 'mood', icon: '🙂', title: loc('Humeur basse : détends-toi'), hint: loc('Ludo au village, match au bar, cinéma… tes gains baissent de 15 %') })
+  if (resources.energy * 10 < resources.maxEnergy * 3) { const food = bestEnergy(); goals.push({ id: 'energy', icon: '⚡', title: loc('Énergie basse'), hint: food ? offerHint(food, loc('+{0} énergie', food.zone === 'home' ? 45 : Math.round(food.value * (food.money + 200)))) : loc('Mange ou repose-toi avant de travailler'), zone: food?.zone ?? 'home' }) }
+  if (resources.mood < 60) { const fun = bestMood(); goals.push({ id: 'mood', icon: '🙂', title: loc('Humeur basse : détends-toi'), hint: fun ? offerHint(fun, loc('+{0} humeur', fun.value)) : loc('Ludo au village, match au bar, cinéma… tes gains baissent de 15 %'), zone: fun?.zone }) }
   const open = (zone: string, special: string) => { const service = getVenueServices(zone).find(item => item.special === special); return !!service && !venueServiceReason(service) }
   if (open('palms', 'tontine')) goals.push({ id: 'tontine', icon: '🤝', title: loc('Réunion de la tontine'), hint: loc('Cité des palmiers · jusqu’à 18 h'), zone: 'palms' })
   if (open('village', 'ceremony')) goals.push({ id: 'ceremony', icon: '🎉', title: loc('Cérémonie au village'), hint: loc('Mboa village · jusqu’à 20 h'), zone: 'village' })
   const day = Math.floor(time / 1440) % 7, minute = time % 1440
-  if (!bills.unpaid && bills.nextIssue && bills.nextIssue.totalMinutes - time <= 1440 && getMoneyBalance() < bills.amount) goals.push({ id: 'save', icon: '💰', title: loc('Prépare {0} Nkap pour vendredi',amount(bills.amount)), hint: loc('Les factures tombent vendredi à 12 h') })
-  if (progress.nextThreshold !== null) goals.push({ id: 'level', icon: '⭐', title: loc('Niveau {0} : encore {1} Respo',progress.level + 1,amount(progress.remaining)), hint: day < 5 && minute >= 480 && minute < 1080 ? loc('Dossiers, usagers et réunions au ministère') : loc('Petits jobs en ville, ou repos jusqu’à demain'), zone: day < 5 && minute >= 480 && minute < 1080 ? 'ministry' : undefined })
+  if (!bills.unpaid && bills.nextIssue && bills.nextIssue.totalMinutes - time <= 1440 && getMoneyBalance() < bills.amount) goals.push({ id: 'save', icon: '💰', title: loc('Prépare {0} Nkap pour vendredi',amount(bills.amount)), hint: loc('Les factures tombent vendredi à 12 h'), zone: day < 5 && minute >= 480 && minute < 1080 ? 'ministry' : bestJob()?.zone })
+  if (progress.nextThreshold !== null) goals.push({ id: 'level', icon: '⭐', title: loc('Niveau {0} : encore {1} Respo',progress.level + 1,amount(progress.remaining)), hint: day < 5 && minute >= 480 && minute < 1080 ? loc('Dossiers, usagers et réunions au ministère') : loc('Petits jobs en ville, ou repos jusqu’à demain'), zone: day < 5 && minute >= 480 && minute < 1080 ? 'ministry' : bestJob()?.zone })
   return goals.slice(0, 3)
 }
 
@@ -73,7 +102,7 @@ function nextStep(zone: string): Goal {
   const time = getGameTime().totalMinutes, minute = time % 1440, day = Math.floor(time / 1440) % 7, resources = getPlayerResources()
   const money = getMoneyBalance(), bills = getHouseBilling(), dowry = getDowryState(), amount = (value: number) => value.toLocaleString(gameLocale)
   if (minute >= 1320 || minute < 360) return { id: 'sleep', icon: '🛏️', title: loc('Il est tard : va dormir'), hint: loc('Maison › Dormir · demain, on travaille pour la dot'), zone: 'home' }
-  if (resources.mood < 60) return { id: 'relax', icon: '🙂', title: loc('Humeur basse : détends-toi'), hint: loc('Tes gains baissent de 15 % : ludo au village, match au bar, cinéma…') }
+  if (resources.mood < 60) { const fun = bestMood(); return { id: 'relax', icon: '🙂', title: loc('Humeur basse : détends-toi'), hint: fun ? offerHint(fun, loc('+{0} humeur', fun.value)) : loc('Tes gains baissent de 15 % : ludo au village, match au bar, cinéma…'), zone: fun?.zone } }
   // Argent en trop (au-delà de la prochaine facture) : il va dans la caisse de la dot.
   const reserve = bills.amount + 1000, spare = Math.floor((money - reserve) / 1000) * 1000
   if (!dowry.complete && spare >= 2000) return { id: 'dowry', icon: '💰', title: loc('Mets {0} Nkap de côté pour la dot', amount(Math.min(spare, dowry.remaining))), hint: loc('Maison › Caisse de la dot · garde {0} Nkap pour les factures', amount(reserve)), zone: 'home', action: 'dowry' }
@@ -83,7 +112,8 @@ function nextStep(zone: string): Goal {
   const best = jobs.sort((a, b) => (b.s.moneyGain ?? 0) - (a.s.moneyGain ?? 0))[0]
   if (best) return { id: 'job', icon: '🛵', title: loc('Petit job : {0}', best.s.name), hint: loc('+{0} Nkap pour la dot · {1} min', amount(best.s.moneyGain ?? 0), best.s.minutes), zone: best.z }
   void zone
-  return { id: 'relax', icon: '🙂', title: loc('Repose-toi un moment'), hint: loc('Rien d’ouvert pour gagner de l’argent : profite pour te détendre') }
+  const fun = bestMood()
+  return { id: 'relax', icon: '🙂', title: loc('Repose-toi un moment'), hint: fun ? offerHint(fun, loc('+{0} humeur', fun.value)) : loc('Rien d’ouvert pour gagner de l’argent : profite pour te détendre'), zone: fun?.zone ?? 'home' }
 }
 
 export function mountGuide(options: { currentZone: () => string; goTo: (zone: string) => void; busy: () => boolean }) {
