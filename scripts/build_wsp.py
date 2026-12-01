@@ -9,7 +9,7 @@ from mathutils import Vector, Matrix
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=Path('E:/WORK_DEV_YOUMSI/DEVWORK/LeResponsableMboa/Assets')
 BASE=ASSETS/'Test/Sprites/Decor/WorldMap_WSP';TEX=BASE/'3D/textures'
-OUT=ROOT/'public/models/mboa-wsp.glb'
+OUT=ROOT/'models-src/mboa-wsp.glb'  # source non compressée ; ensuite : node scripts/compress-city.mjs
 SETTINGS=json.loads((ROOT/'city-layout.json').read_text(encoding='utf8'))
 CITY_SCALE=float(SETTINGS['horizontalScale'])
 MIN_HOUSE_GAP=float(SETTINGS['minimumHouseGap'])

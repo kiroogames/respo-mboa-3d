@@ -364,3 +364,6 @@ html dialog.travel-dialog .currency-chip:is(.is-gain,.is-loss):not(#_):not(#__):
 html dialog.travel-dialog .toque-presets>button:not(#_):not(#__):not(#___){border:3px solid var(--sc-ink)!important;border-radius:12px!important;background:linear-gradient(180deg,#fff,#e3edf9)!important;color:var(--sc-ink)!important;text-shadow:none!important;font:400 17px/1 var(--sc-font)!important;box-shadow:inset 0 -3px 0 #c3d4ea,0 3px 0 var(--sc-ink)!important;min-height:40px}
 html dialog.travel-dialog .toque-presets>button[aria-pressed=true]:not(#_):not(#__):not(#___){background:linear-gradient(180deg,var(--sc-gold-hi),var(--sc-gold) 55%,var(--sc-gold-lo))!important;color:var(--sc-ink)!important;box-shadow:inset 0 2px 0 #ffffffa0,0 3px 0 var(--sc-ink),0 0 0 3px #ffd34a80!important}
 html dialog.travel-dialog .toque-presets>button:disabled:not(#_):not(#__):not(#___){background:#9aa5b1!important;color:#e4e9ef!important;box-shadow:none!important;opacity:.8}
+/* « 100 / 100 » : trop large en 30px pour la tuile Énergie (140px) — on le resserre. */
+html #app #energy-counter .game-wallet-amount:not(#_):not(#__):not(#___){font-size:25px!important;letter-spacing:0;margin-right:0}
+@media(max-width:1300px){html #app #energy-counter .game-wallet-amount:not(#_):not(#__):not(#___){font-size:22px!important}}

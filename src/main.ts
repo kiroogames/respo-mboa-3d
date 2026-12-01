@@ -75,6 +75,7 @@ import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator'
 import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent'
 
 import '@babylonjs/loaders/glTF'
+import { MeshoptCompression } from '@babylonjs/core/Meshes/Compression/meshoptCompression'
 import { mountPopupShell } from './popup-shell'
 import { mountHudEnhance } from './hud-enhance'
 import { mountStartMenu } from './start-menu'
@@ -823,8 +824,11 @@ async function loadCity(){
 
   const routeResponse=fetch(`${base}data/wsp-traffic.json?v=palace-20261023-2`)
 
+  // Ville compressée (géométrie Meshopt, images WebP : 7,8 Mo au lieu de 22,9) : le décodeur Meshopt est
+  // servi avec le jeu (public/vendor, paquet meshoptimizer), pas depuis le CDN de Babylon.js.
+  MeshoptCompression.Configuration={decoder:{url:`${base}vendor/meshopt_decoder.js`}}
   // useSRGBBuffers : ces textures passent par des matériaux Standard, sans retour en sRGB ; décodées, elles sortiraient sombres et trop saturées.
-  const container=await LoadAssetContainerAsync(`${base}models/mboa-wsp.glb?v=ville-20261112-2`,scene,{pluginOptions:{gltf:{createInstances:false,useSRGBBuffers:false}},onProgress:event=>{if(event.lengthComputable)document.querySelector('#load-status')!.textContent=loc('Chargement des modèles… {0} %',Math.round(event.loaded/event.total*100))}})
+  const container=await LoadAssetContainerAsync(`${base}models/mboa-wsp.glb?v=ville-20261116-meshopt`,scene,{pluginOptions:{gltf:{createInstances:false,useSRGBBuffers:false}},onProgress:event=>{if(event.lengthComputable)document.querySelector('#load-status')!.textContent=loc('Chargement des modèles… {0} %',Math.round(event.loaded/event.total*100))}})
 
   container.addAllToScene()
 

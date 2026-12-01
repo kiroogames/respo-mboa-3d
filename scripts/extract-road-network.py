@@ -15,7 +15,7 @@ WIDTH = 1400  # résolution de travail : environ 0,45 unité de monde par pixel
 
 def ground():
     """Texture du sol et correspondance exacte monde -> UV, calculée sur les sommets du maillage."""
-    data = (ROOT / 'public/models/mboa-wsp.glb').read_bytes()
+    data = (ROOT / 'models-src/mboa-wsp.glb').read_bytes()
     length = struct.unpack('<I', data[12:16])[0]
     gltf = json.loads(data[20:20 + length]); offset = 20 + length + 8
 
@@ -43,7 +43,7 @@ PROPS = ('Arbre', 'Passant', 'banc', 'Banc', 'Bac', 'Arbuste', 'Lampadaire', 'la
 
 def footprint(shape, cu, cv, margin_px=3):
     """Emprise exacte des bâtiments 3D : projection au sol de chacun de leurs triangles."""
-    data = (ROOT / 'public/models/mboa-wsp.glb').read_bytes()
+    data = (ROOT / 'models-src/mboa-wsp.glb').read_bytes()
     length = struct.unpack('<I', data[12:16])[0]; gltf = json.loads(data[20:20 + length]); offset = 20 + length + 8
     def accessor(i):
         a = gltf['accessors'][i]; view = gltf['bufferViews'][a['bufferView']]
@@ -68,7 +68,7 @@ def footprint(shape, cu, cv, margin_px=3):
 
 def height_grid(step=4.0):
     """Hauteur du sol (chaussée, colline, pont) sur une grille régulière : lue sans calcul au démarrage du jeu."""
-    data = (ROOT / 'public/models/mboa-wsp.glb').read_bytes()
+    data = (ROOT / 'models-src/mboa-wsp.glb').read_bytes()
     length = struct.unpack('<I', data[12:16])[0]; gltf = json.loads(data[20:20 + length]); offset = 20 + length + 8
     points = []
     for node in gltf['nodes']:

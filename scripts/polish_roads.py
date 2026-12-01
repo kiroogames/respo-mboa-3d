@@ -1,4 +1,4 @@
-# Libère la chaussée : à lancer dans Blender sur public/models/mboa-wsp.glb importé.
+# Libère la chaussée : à lancer dans Blender sur models-src/mboa-wsp.glb (source non compressée) importé.
 # Déplace le moins possible chaque bâtiment posé sur la route peinte, sans le poser sur un voisin, sur l'eau ou sur une pente.
 # Le masque de route vient de scripts/extract-road-network.py (road_mask), les coordonnées sont celles du monde glTF.
 import bpy, json, math, re

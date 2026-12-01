@@ -29,7 +29,8 @@ Glisser pour tourner, molette ou pincement pour zoomer, clic droit et glisser po
 - `scripts/wsp_details.py` : détails des façades, eau, mobilier, passants et tracé de circulation évitant les bâtiments.
 - `src/city-life.ts` : taxis, bateaux et oiseaux animés.
 - `scripts/wsp-report.json` : provenance, textures réparées, implantation des modèles, relief et vérification de la statue.
-- `public/models/mboa-wsp.glb` : modèle complet avec textures intégrées.
+- `models-src/mboa-wsp.glb` : modèle source complet, non compressé (lu par les scripts Python et Blender).
+- `public/models/mboa-wsp.glb` : version du jeu, 7,8 Mo au lieu de 22,9 (images WebP, géométrie Meshopt en float32), générée par `node scripts/compress-city.mjs` ; décodeur Meshopt servi depuis `public/vendor/`.
 - `public/reference/worldmap-wsp.png` : capture Unity fournie, affichée par le bouton de référence.
 - `src/main.ts` : scène, chargement, regroupement des géométries, lumière, caméra et repères interactifs.
 - `src/surfaces.ts` : matériaux de surface, animation de l’eau et lampadaires du soir.
