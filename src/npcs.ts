@@ -1,5 +1,4 @@
-import { loc, locData } from './i18n.ts'
-import { getGuidedPresentation } from './guided-outing-state.ts'
+import { locData } from './i18n.ts'
 /*
  * Résout la présence des PNJ à partir de l’heure absolue sauvegardée.
  * Les identités viennent de npcs.json ; les déplacements viennent de npc-routines.json.
@@ -35,15 +34,7 @@ export function getRoutineNPCState(id: string, totalMinutes = getGameTime().tota
   if (!period) return null
   return { ...period, rank: routine.rank, transport: routine.transport, progress: (minute - period.from) / (period.until - period.from) }
 }
-// Le planificateur consulte la routine normale ; seul le PNJ effectivement accompagné est temporairement occupé.
-export function getNPCState(id:string,totalMinutes=getGameTime().totalMinutes){
- const guided=getGuidedPresentation()
- if(guided?.npcId===id&&totalMinutes===getGameTime().totalMinutes){
-  const normal=getRoutineNPCState(id,totalMinutes)
-  return {from:0,until:1440,zone:guided.zone,origin:guided.origin,destination:guided.destination,activity:guided.phase==='activity'?loc('Sortie accompagnée'):loc('Trajet de sortie accompagnée'),available:false,travelling:guided.travelling,rank:normal?.rank??loc('Accompagnante'),transport:guided.mode,progress:guided.progress}
- }
- return getRoutineNPCState(id,totalMinutes)
-}
+export function getNPCState(id: string, totalMinutes = getGameTime().totalMinutes) { return getRoutineNPCState(id, totalMinutes) }
 // Un trajet ou un repos privé n’est pas une présence dans un lieu accessible : la zone vaut alors null.
 export function getNPCZone(id: string, totalMinutes = getGameTime().totalMinutes) {
   return getNPCState(id, totalMinutes)?.zone ?? null
